@@ -1,49 +1,43 @@
 ---
-title: "Intel Drop 10 | Microsoft attributes ConnectWise app abuse to Storm-0940 (ARTEX framework)"
+title: "Intel Drop 10 | ConnectWise cloud app abuse pinned on China-aligned Storm-0940"
 type: intel-drop
 drop: 10
 actor: Storm-0940
-attack: [T1199, T1195, T1110.003, T1078.004, T1528, T1087.004, T1098.001, T1098.003, T1580, T1555.006]
-risk: { likelihood: 3, impact: 5 }
+attack: [T1110.003, T1195, T1078.004, T1087.004, T1098.001, T1098.003]
+risk: { likelihood: 4, impact: 4 }
 tlp: CLEAR
-summary: "Follow-up to Intel Drop 02: Microsoft attributes the ConnectWise app abuse to Storm-0940 and the ARTEX agentic AI framework. 2,250+ tenants were targeted."
+summary: "Follow-up to Intel Drop 02: Microsoft assesses that China-state aligned Storm-0940 used the agentic AI framework ARTEX to abuse ConnectWise cloud app credentials. Sign-in attempts reached 2,250+ Microsoft 365 tenants."
 date: 2026-10-22
 ---
 
-Follow-up to [Intel Drop 02](/intel/intel-drop-02-connectwise-skykick/). Microsoft attributes the ConnectWise multi-tenant app abuse to the nation-state actor Storm-0940, which used the ARTEX agentic AI framework to run the campaign at scale. More than 2,250 tenants were targeted, and some reached privileged access in under three hours. ConnectWise's CEO confirmed the incident, and Huntress corroborated it.
+Follow-up to [Intel Drop 02](/intel/intel-drop-02-connectwise-skykick/). Microsoft assesses that China-state aligned Storm-0940 used ARTEX, an agentic AI pentest framework, to abuse ConnectWise cloud app credentials. Sign-in attempts reached 2,250+ Microsoft 365 tenants. In some environments, the actor added app credentials and changed privileged roles.
 
 Companion hunt: [Hunt Drop 3](/hunting/hunt-drop-03-storm-0940-app-abuse/).
 
-## Attack chain (ATT&CK per Microsoft; T1110.003 analyst-mapped)
+## Attack chain (ATT&CK)
 
-1. Password spray: 151,000+ failures against 327 accounts, 10–14 Oct (T1110.003)
-2. Downstream tenants reached through a trusted multi-tenant ConnectWise app (T1199, T1195)
-3. App-only sign-ins with stolen app credentials (T1078.004, T1528)
-4. Privileged accounts and cloud infrastructure mapped (T1087.004, T1580)
-5. App credentials and privileged roles added; one app self-assigned Global Administrator (T1098.001, T1098.003)
-6. Bulk Key Vault secret reads (T1555.006)
+1. Password spray: 327 accounts, 8 organisations (T1110.003)
+2. ConnectWise cloud app credentials taken (T1195)
+3. Sign-in attempts against 2,250+ tenants (T1078.004)
+4. Graph recon and new app credentials (T1087.004, T1098.001)
+5. Privileged role changes, self-assigned Global Administrator (T1098.003)
 
 ## Risk
 
-**15/25 CRITICAL** (likelihood 3 × impact 5), for a tenant with an affected app consented and the connection not disabled. Analyst score from Hunt Drop 3.
+**16/25 CRITICAL** (likelihood 4 × impact 4), for tenants with the apps.
 
 ## Confidence
 
 | Assessment | Confidence |
 |---|---|
 | Activity | HIGH |
-| Attribution to Storm-0940 | Microsoft's assessment |
-
-## Business risk
-
-The attack path is the vendor app itself. App-only Graph access reaches mail, SharePoint and Key Vault secrets, and role changes give full tenant control.
+| Storm-0940 attribution | MODERATE |
 
 ## What to do now
 
-- Disable affected ConnectWise app connections, as ConnectWise advised
-- Review app credential and role changes on every high-privilege multi-tenant app
+- Find the ConnectWise/SkyKick apps by app ID. Review service principal sign-ins, credential additions and role changes since 1 October.
 
 ## Sources
 
 1. Microsoft Threat Intelligence (21 Oct 2026): <https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/>
-2. Cybersecurity Dive (22 Oct 2026): <https://www.cybersecuritydive.com/news/china-nexus-actor-attack-connectwise-cloud-backup/833727/>
+2. CyberScoop (21 Oct 2026): <https://cyberscoop.com/microsoft-attributes-connectwise-supply-chain-attack-china-storm-0940/>
