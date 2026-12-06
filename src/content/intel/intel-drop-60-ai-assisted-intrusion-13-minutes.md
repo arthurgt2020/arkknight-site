@@ -13,6 +13,8 @@ An ISP intrusion has been linked to an attacker-controlled CyberStrikeAI console
 
 Seven more intrusions showed the same high-tempo pattern against a government body, a retailer, a telecom and payments provider, a national rail operator, a business school, a university and a hosting provider. These are not assessed as one campaign, and full autonomy is not established: the evidence points to AI-assisted orchestration.
 
+Companion hunt: [Hunt Drop 24](/hunting/hunt-drop-24-machine-speed-shells-hunting-ai-run-linu/).
+
 ## Attack chain, ISP case (ATT&CK, analyst-mapped)
 
 1. Custom PHP web app exploited (T1190)
