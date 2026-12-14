@@ -13,6 +13,8 @@ A malware operation tracked as MIOU is hiding in trojanised Python MCP servers o
 
 Windows hosts receive Beretta, an infostealer aimed at browsers, wallets and password managers, plus a clipboard hijacker that persists through a COM hijack. A follow-up count on 4 Dec found 910 live repositories carrying the loader, many of them forks of removed originals, boosted by bot-made commits and stars.
 
+Companion hunt: [Hunt Drop 25](/hunting/hunt-drop-25-when-the-mcp-server-runs-before-approval/).
+
 ## Attack chain (ATT&CK, analyst-mapped)
 
 1. Fake crypto-exchange MCP server cloned from GitHub (T1204.002)
