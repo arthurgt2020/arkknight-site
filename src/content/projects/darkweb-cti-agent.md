@@ -1,6 +1,6 @@
 ---
 title: Dark Web CTI Research Agent
-summary: An AI agent that monitors underground forums, marketplaces, initial access brokers and leak sites, and turns what it finds into threat intelligence an analyst can check and use.
+summary: A team of AI agents that monitors underground forums, marketplaces, initial access brokers and leak sites, and turns what it finds into threat intelligence an analyst can check and use.
 stack: [LLM agents, Qwen, OSINT, Dark web, CTI]
 featured: true
 status: active
@@ -18,13 +18,30 @@ flow:
       - { title: Stealer logs, text: "Passwords and session cookies taken from infected devices." }
       - { title: Exploit sellers, text: "Exploits and vulnerabilities advertised before or soon after disclosure." }
       - { title: Paste and dump sites, text: "Leaked samples posted as proof of a breach." }
-  - label: Agent
+  - label: Collection agent
+    note: Gathers, and does nothing else
     numbered: true
     items:
       - { title: Collect, text: "Gathers new posts and listings that match the watchlist: actors, sectors, regions and keywords." }
-      - { title: Extract, text: "Translates the post and pulls out the actor, victim, access type, malware, vulnerabilities and price." }
+  - label: Processing agent
+    note: Turns raw posts into clean records
+    numbered: true
+    items:
+      - { title: Normalise, text: "Translates posts and puts dates, names, currencies and formats into one standard structure." }
+      - { title: Deduplicate, text: "Merges reposts and copies of the same listing, and keeps a link to every place it appeared." }
+      - { title: Extract, text: "Pulls out the actor, victim, access type, malware, vulnerabilities and price." }
+  - label: Analysis agent
+    note: Works out what it means
+    numbered: true
+    items:
       - { title: Enrich, text: "Checks the details against open sources and past activity, and maps behaviour to MITRE ATT&CK." }
       - { title: Score, text: "Rates how reliable the source is and how credible the claim is. Unproven claims are marked as claims." }
+      - { title: Set severity, text: "Assigns low, medium, high or critical, based on the score and the possible impact." }
+  - label: Judge agent
+    note: A separate agent and the final reviewer
+    numbered: true
+    items:
+      - { title: Judge, text: "Checks that the evidence supports the finding, the score and the severity. Weak findings go back to be reworked; the rest go to the analyst." }
   - label: Analyst
     gate: true
     items:
@@ -41,7 +58,11 @@ flow:
 
 Attacks often leave traces in underground communities before they reach a victim: network access offered for sale, stolen data advertised, or a new tool being promoted. Following all of that by hand is slow, and the useful posts are easy to miss.
 
-This project uses an AI agent to do the repetitive part of dark web OSINT, so an analyst can spend time on judgement.
+This project uses AI agents to do the repetitive part of dark web OSINT, so an analyst can spend time on judgement.
+
+## Why separate agents
+
+Each agent has one job, which makes its work easier to check. The judge takes no part in collecting or scoring, so it reviews every finding with fresh eyes. The analyst always makes the final decision.
 
 ## What it looks for
 
@@ -52,10 +73,10 @@ This project uses an AI agent to do the repetitive part of dark web OSINT, so an
 
 ## Why history matters
 
-A single post says little on its own. The agent keeps a record of each threat actor and each source, so a new claim can be compared with what they said and did before. An actor who recycles old leaks is treated differently from one whose claims have been confirmed.
+A single post says little on its own. The workflow keeps a record of each threat actor and each source, so a new claim can be compared with what they said and did before. An actor who recycles old leaks is treated differently from one whose claims have been confirmed.
 
 ## Safety rules
 
-- The agent only observes. It does not contact sellers, buy anything or take part in discussions.
+- The agents only observe. They do not contact sellers, buy anything or take part in discussions.
 - Collection runs in an isolated environment, separate from personal and work systems.
 - A claim made by a threat actor stays labelled as a claim until other evidence supports it.

@@ -215,7 +215,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 .container .band.gate { border-color: var(--hot); background: #1d0f13; }
 .gate .nodes { grid-template-columns: minmax(0, 1fr); }
 .gate .nodes > li { background: none; padding: 0; }
-.nodes > li:last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
+.nodes > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* RedKuppi */
 .episode { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: center; }
