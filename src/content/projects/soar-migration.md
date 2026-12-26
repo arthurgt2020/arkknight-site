@@ -1,32 +1,33 @@
 ---
 title: SOAR Platform Development
-summary: Deployed a FortiSOAR platform for a security operations center and built playbooks that help SOC analysts analyse and triage alerts faster.
+summary: Deployed a FortiSOAR platform for a security operations center and built playbooks from custom and built-in EDR detection rules, so SOC analysts can analyse and triage alerts faster.
 stack: [FortiSOAR, Playbooks, EDR, Detection rules, Python]
 featured: true
 status: completed
 date: 2026-07-01
-flowTitle: From detection to decision
+flowTitle: From detection rule to triage
 flow:
-  - label: Detections
+  - label: Detection
+    note: An alert fires from one of two rule types
     items:
-      - { title: Custom detection rules }
-      - { title: Built-in EDR detection rules }
+      - { title: Custom detection rules, text: "Rules written by the team for its own use cases." }
+      - { title: Built-in EDR detection rules, text: "Rules that come with the EDR platform." }
   - label: Playbook
+    note: Each one follows the workflow of its detection rule
     numbered: true
     items:
-      - { title: Pick up the alert, text: "The detection rule that fired decides which playbook runs." }
-      - { title: Enrich, text: "Adds context on the user, the device and the indicators involved." }
-      - { title: Analyse, text: "Brings the evidence together in one place, so the analyst does not have to switch between tools." }
-  - label: Analyst
+      - { title: Match, text: "The rule that fired selects the playbook built for it." }
+      - { title: Collect, text: "Pulls the details that rule needs: user, device, process, file and network activity." }
+      - { title: Enrich, text: "Checks the indicators against threat intelligence." }
+      - { title: Analyse, text: "Runs the checks an analyst would make for that detection and summarises the findings." }
+  - label: SOC analyst
     gate: true
     items:
-      - { title: Triage, text: "The SOC analyst reviews the prepared case and decides what happens next." }
-  - label: Response
+      - { title: Triage, text: "Reviews the prepared case and decides: false positive or real threat." }
+  - label: Outcome
     items:
-      - { title: Block the indicator }
-      - { title: Isolate the device }
-      - { title: Escalate }
-      - { title: Close }
+      - { title: False positive, text: "Close the case with the reason recorded." }
+      - { title: Real threat, text: "Escalate and respond, such as blocking an indicator or isolating a device." }
 ---
 
 ## The problem
@@ -36,8 +37,8 @@ SOC analysts lose time on the same first steps for every alert: collecting conte
 ## What I did
 
 - Deployed and configured FortiSOAR, replacing the previous SOAR platform, D3
-- Built playbooks around the detection rules themselves, covering both custom rules and the rules built into the EDR
-- Automated enrichment, phishing triage, indicator blocking and device isolation
+- Turned the investigation workflow of each detection rule into a playbook
+- Covered both custom detection rules and the rules built into the EDR
 
 ## The result
 
