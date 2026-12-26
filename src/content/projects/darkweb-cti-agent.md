@@ -1,6 +1,6 @@
 ---
 title: Dark Web CTI Research Agent
-summary: An AI agent that monitors underground forums, marketplaces and initial access brokers, and turns what it finds into threat intelligence an analyst can check and use.
+summary: An AI agent that monitors underground forums, marketplaces, initial access brokers and leak sites, and turns what it finds into threat intelligence an analyst can check and use.
 stack: [LLM agents, Qwen, OSINT, Dark web, CTI]
 featured: true
 status: active
@@ -10,10 +10,14 @@ flow:
   - label: Sources
     note: Watched, never contacted
     items:
-      - { title: Underground forums }
-      - { title: Marketplaces }
-      - { title: Initial access brokers }
-      - { title: Leak sites }
+      - { title: Underground forums, text: "Discussions, recruitment, tools and tutorials shared between actors." }
+      - { title: Marketplaces, text: "Stolen data, credentials, malware and services offered for sale." }
+      - { title: Initial access brokers, text: "Listings that sell VPN, RDP or admin access to a company network." }
+      - { title: Ransomware leak sites, text: "New victim claims, countdowns and published data." }
+      - { title: Telegram channels, text: "Hacktivist claims, leak announcements and sellers moving off forums." }
+      - { title: Stealer logs, text: "Passwords and session cookies taken from infected devices." }
+      - { title: Exploit sellers, text: "Exploits and vulnerabilities advertised before or soon after disclosure." }
+      - { title: Paste and dump sites, text: "Leaked samples posted as proof of a breach." }
   - label: Agent
     numbered: true
     items:
@@ -24,12 +28,12 @@ flow:
   - label: Analyst
     gate: true
     items:
-      - { title: Review and decide, text: "A person confirms, rejects or sends the finding back for more collection. Nothing is reported without this step." }
+      - { title: Review and decide, text: "The analyst sees the finding beside the threat actor's history and the source's history: past activity, earlier claims and how often they proved true. They then confirm it, reject it or ask for more collection." }
   - label: Output
     items:
       - { title: Early warning }
       - { title: Actor profile }
-      - { title: Intel Drop }
+      - { title: Threat intelligence report }
       - { title: Threat hunt }
 ---
 
@@ -39,11 +43,16 @@ Attacks often leave traces in underground communities before they reach a victim
 
 This project uses an AI agent to do the repetitive part of dark web OSINT, so an analyst can spend time on judgement.
 
-## What it monitors
+## What it looks for
 
-- **Threat actors:** new activity, aliases, targets and changes in behaviour
-- **Marketplaces and forums:** stolen data, credentials, malware and exploits offered for sale
-- **Initial access brokers:** listings that offer a way into a company network, often an early sign of ransomware
+- **Access for sale:** a way into a company network, often an early sign of ransomware
+- **Exposed data and accounts:** leaked records, passwords and session cookies linked to an organisation
+- **New tools and exploits:** malware, phishing kits and vulnerabilities being promoted
+- **Actor activity:** new aliases, partnerships, targets and changes in behaviour
+
+## Why history matters
+
+A single post says little on its own. The agent keeps a record of each threat actor and each source, so a new claim can be compared with what they said and did before. An actor who recycles old leaks is treated differently from one whose claims have been confirmed.
 
 ## Safety rules
 
