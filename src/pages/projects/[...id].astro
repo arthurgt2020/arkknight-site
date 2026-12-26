@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Flow from '../../components/Flow.astro';
 import Tags from '../../components/Tags.astro';
 import { getCollection, render } from 'astro:content';
 import { hasPage } from '../../lib/catalog';
@@ -20,8 +21,10 @@ const d = entry.data;
     <p class="eyebrow"><a href="/projects/">← Projects</a></p>
     <h1>{d.title}</h1>
     <p class="meta">{PROJECT_STATUS[d.status]}</p>
-    <Tags tags={d.stack} />
     <p class="lead">{d.summary}</p>
+    <Tags tags={d.stack} />
+    {d.flow.length > 0 && <Flow title={d.flowTitle} bands={d.flow} />}
     <Content />
+    <div class="more-links"><a href="/projects/">← Back to Projects</a><a href="/">Home ↑</a></div>
   </article>
 </Base>

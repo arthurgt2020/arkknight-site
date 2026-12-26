@@ -199,6 +199,24 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 .about .card p { margin: 0; }
 .section[id] { scroll-margin-top: 20px; }
 
+/* Project workflow */
+.flow :is(ol, ul) { list-style: none; padding: 0; margin: 0; }
+.container .flow li { margin: 0; }
+.container .band { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 20px; background: #121215; border: 1px solid var(--line); border-radius: 8px; }
+.container .band + .band { margin-top: 38px; }
+.band + .band::before { content: '↓'; position: absolute; left: 50%; top: -38px; height: 38px; display: grid; place-items: center; transform: translateX(-50%); color: var(--hot); font-size: 22px; line-height: 1; }
+.band-label strong { display: block; color: var(--hot); font-size: 18px; }
+.band-label span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--mut); }
+.nodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nodes > li { padding: 14px 16px; background: #1d1d21; border-radius: 6px; }
+.nodes strong { display: flex; align-items: baseline; gap: 10px; color: var(--fg); font-size: 16px; line-height: 1.35; font-weight: 600; }
+.num { color: var(--hot); font-family: var(--mono); }
+.container .nodes p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+.container .band.gate { border-color: var(--hot); background: #1d0f13; }
+.gate .nodes { grid-template-columns: minmax(0, 1fr); }
+.gate .nodes > li { background: none; padding: 0; }
+.nodes > li:last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
+
 /* RedKuppi */
 .episode { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: center; }
 .container .episode-thumb { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: linear-gradient(125deg, #190b0c, #731222); color: #fff; font: 700 22px var(--mono); }
@@ -295,7 +313,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
   .container .tag { font-size: 12px; }
   .with-matrix, .episode-detail { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .matrix { width: 180px; }
-  .about .grid { grid-template-columns: minmax(0, 1fr); }
+  .about .grid, .steps .nodes { grid-template-columns: minmax(0, 1fr); }
+  .container .band { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
+  .container .nodes p { font-size: 15px; }
+  .nodes > li { padding: 12px; }
   .finder, .result { flex-direction: column; align-items: stretch; gap: 12px; }
   .container .result strong { font-size: 17px; }
   #ids button { font-size: 13px; padding: 7px; }

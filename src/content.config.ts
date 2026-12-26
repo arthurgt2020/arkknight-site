@@ -30,6 +30,15 @@ const projects = defineCollection({
     links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
     featured: z.boolean().default(false),
     status: z.enum(['active', 'completed', 'planned']).default('active'),
+    // Optional workflow diagram, drawn by src/components/Flow.astro.
+    flowTitle: z.string().default('Workflow'),
+    flow: z.array(z.object({
+      label: z.string(),
+      note: z.string().optional(),
+      numbered: z.boolean().optional(),
+      gate: z.boolean().optional(),
+      items: z.array(z.object({ title: z.string(), text: z.string().optional() })),
+    })).default([]),
     date: z.coerce.date(),
   }),
 });

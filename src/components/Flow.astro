@@ -1,0 +1,25 @@
+---
+// Workflow diagram for a project page, drawn from the `flow` list in its Markdown file.
+interface Step { title: string; text?: string }
+interface Band { label: string; note?: string; numbered?: boolean; gate?: boolean; items: Step[] }
+interface Props { title: string; bands: Band[] }
+const { title, bands } = Astro.props;
+---
+<section class="flow" aria-label={title}>
+  <h2>{title}</h2>
+  <ol class="bands">
+    {bands.map((b) => {
+      const List = b.numbered ? 'ol' : 'ul';
+      return (
+        <li class:list={['band', { gate: b.gate, steps: b.items.some((i) => i.text) }]}>
+          <div class="band-label"><strong>{b.label}</strong>{b.note && <span>{b.note}</span>}</div>
+          <List class="nodes">
+            {b.items.map((i, n) => (
+              <li><strong>{b.numbered && <span class="num">{n + 1}</span>}{i.title}</strong>{i.text && <p>{i.text}</p>}</li>
+            ))}
+          </List>
+        </li>
+      );
+    })}
+  </ol>
+</section>

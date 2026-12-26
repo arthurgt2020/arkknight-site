@@ -36,3 +36,4 @@ Push to `main`. GitHub Actions builds and deploys to Pages (`.github/workflows/d
 - `npm run build` also prints every report to `dist/pdf/` with Chrome or Edge (`tools/pdfs.mjs`). Without a browser the site still builds, just without PDF buttons.
 - A project whose text starts with `TODO` is listed but has no page. Replace the text and its page appears.
 - The Blog link joins the menu once there is a first post.
+- A project file can hold a `flow` list, which is drawn as a workflow diagram on its page (`src/components/Flow.astro`).

@@ -60,7 +60,7 @@ async function build(): Promise<Doc[]> {
     })),
     ...projects.filter(hasPage).map((e): Doc => ({
       url: `/projects/${e.id}/`, title: e.data.title, cat: CATS.projects, label: 'Project', date: '', time: +e.data.date,
-      order: 0, tags: [], summary: e.data.summary, body: plain([e.data.title, e.data.summary, ...e.data.stack, e.body].join(' ')),
+      order: 0, tags: [], summary: e.data.summary, body: plain([e.data.title, e.data.summary, ...e.data.stack, ...e.data.flow.flatMap((b) => b.items.map((i) => `${i.title} ${i.text ?? ''}`)), e.body].join(' ')),
     })),
     {
       url: '/projects/', title: 'Projects', cat: CATS.projects, label: 'Projects', date: '', time: 1, order: 0, tags: [], summary: '',
