@@ -7,8 +7,20 @@ export const SITE = {
   social: {
     linkedin: 'https://www.linkedin.com/in/arthur-t-a47967213',
     github: 'https://github.com/arthurgt2020',
+    youtube: 'https://www.youtube.com/channel/UCT5QS3JX3npvh5QnHpaCJXg',
+    instagram: 'https://www.instagram.com/arthur2031_8/',
+    tiktok: 'https://www.tiktok.com/@redkuppi',
   },
 };
+
+// Footer links, in display order.
+export const SOCIAL_LINKS = [
+  { href: SITE.social.linkedin, label: 'LinkedIn' },
+  { href: SITE.social.github, label: 'GitHub' },
+  { href: SITE.social.youtube, label: 'YouTube' },
+  { href: SITE.social.instagram, label: 'Instagram' },
+  { href: SITE.social.tiktok, label: 'TikTok' },
+];
 
 export const NAV = [
   { href: '/', label: 'Home' },

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, NAV } from '../consts';
+import { SITE, NAV, SOCIAL_LINKS } from '../consts';
 
 interface Props { title?: string; description?: string }
 const { title, description = SITE.description } = Astro.props;
@@ -42,9 +42,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <footer class="site-footer">
       <div class="container">
         <span>© {new Date().getFullYear()} {SITE.title}</span>
-        <span>
-          <a href={SITE.social.linkedin} rel="me noopener" target="_blank">LinkedIn</a> ·
-          <a href={SITE.social.github} rel="me noopener" target="_blank">GitHub</a>
+        <span class="social-links">
+          {SOCIAL_LINKS.map((s) => <a href={s.href} rel="me noopener" target="_blank">{s.label}</a>)}
         </span>
       </div>
     </footer>
