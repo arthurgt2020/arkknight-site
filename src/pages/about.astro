@@ -15,24 +15,32 @@ const skills = {
   'AI for Security': ['LLM agents for CTI', 'RAG pipelines', 'Automation workflows'],
 };
 ---
-<Base title="About" description="Experience, skills and certifications of Arthur T.">
+<Base title="About" description="Arthur T., cyber security professional with 5+ years of experience, focused on cyber threat intelligence and threat hunting.">
   <div class="about">
   <p class="eyebrow">About</p>
-  <h1>Experience</h1>
-  <p class="lead">5+ years in cyber security, the last 2.5 focused on cyber threat intelligence.</p>
+  <h1>About me</h1>
+  <p class="lead">
+    Cyber security professional with 5+ years of experience, now focused on cyber threat intelligence and threat hunting.
+  </p>
+  <p class="intro-text">
+    My work covers threat actor research, detection engineering, incident analysis and security automation. I turn threat
+    intelligence into detections security teams can use and clear advice decision-makers can act on.
+  </p>
 
   <div class="actions">
     <a href="#skills">Skills ↓</a><a href="#credentials">Certifications &amp; training ↓</a><a href="/projects/">Projects →</a>
   </div>
 
   <section class="section">
+    <h2>Experience</h2>
     <ul class="timeline">
-      {experience.map((e, n) => (
-        <li><details open={n === 0}>
-          <summary><span class="meta">{fmtMonth(e.data.start)} – {e.data.end ? fmtMonth(e.data.end) : 'Present'}{e.data.location && ` · ${e.data.location}`}</span>
-          <h3>{e.data.role} · {e.data.company}</h3></summary>
-          <ul>{e.data.highlights.map((h) => <li>{h}</li>)}</ul>
-        </details></li>
+      {experience.map((e) => (
+        <li>
+          <span class="meta">{fmtMonth(e.data.start)} – {e.data.end ? fmtMonth(e.data.end) : 'Present'}{e.data.location && ` · ${e.data.location}`}</span>
+          <h3>{e.data.role} · {e.data.company}</h3>
+          {e.data.summary && <p>{e.data.summary}</p>}
+          {e.data.highlights.length > 0 && <ul>{e.data.highlights.map((h) => <li>{h}</li>)}</ul>}
+        </li>
       ))}
     </ul>
   </section>

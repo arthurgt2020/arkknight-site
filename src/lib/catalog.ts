@@ -67,8 +67,8 @@ async function build(): Promise<Doc[]> {
       body: plain(projects.flatMap((p) => [p.data.title, p.data.summary, ...p.data.stack]).join(' ')),
     },
     {
-      url: '/about/', title: 'Experience', cat: CATS.about, label: 'About', date: '', time: 0, order: 0, tags: [], summary: '',
-      body: plain([...experience.flatMap((e) => [e.data.role, e.data.company, ...e.data.highlights]), ...certs.map((c) => `${c.data.name} ${c.data.issuer}`)].join(' ')),
+      url: '/about/', title: 'About Arthur T.', cat: CATS.about, label: 'About', date: '', time: 0, order: 0, tags: [], summary: '',
+      body: plain([...experience.flatMap((e) => [e.data.role, e.data.company, e.data.summary ?? '', ...e.data.highlights]), ...certs.map((c) => `${c.data.name} ${c.data.issuer}`)].join(' ')),
     },
   ];
   return docs.sort((a, b) => b.time - a.time || a.cat.localeCompare(b.cat) || b.order - a.order);

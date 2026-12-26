@@ -14,6 +14,7 @@ const experience = defineCollection({
     start: z.coerce.date(),
     end: z.coerce.date().optional(),
     location: z.string().optional(),
+    summary: z.string().optional(),
     highlights: z.array(z.string()).default([]),
     order: z.number().default(0),
   }),

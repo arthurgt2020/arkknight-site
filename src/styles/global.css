@@ -188,11 +188,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 /* About */
 .timeline { list-style: none; padding: 0; }
 .container .timeline > li { padding: 16px 0; margin: 0; }
-.timeline summary { position: relative; padding-right: 40px; cursor: pointer; list-style: none; }
-.timeline summary::-webkit-details-marker { display: none; }
-.timeline summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 28px; line-height: 1; color: var(--hot); }
-.timeline details[open] summary::after { content: '−'; }
-.timeline summary h3 { margin: 4px 0; color: var(--fg); }
+.timeline h3 { margin: 4px 0 8px; color: var(--fg); }
+.container .timeline p { margin: 0; max-width: 780px; }
+.container .intro-text { max-width: 780px; margin-bottom: 24px; }
 .timeline ul { list-style: disc; padding-left: 22px; margin: 12px 0; }
 .container .timeline li li { margin: 12px 0; }
 .about .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
