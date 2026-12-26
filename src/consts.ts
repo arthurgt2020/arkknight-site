@@ -23,13 +23,13 @@ export const SOCIAL_LINKS = [
 ];
 
 export const NAV = [
-  { href: '/about/', label: 'About' },
   { href: '/redkuppi/', label: 'RedKuppi Series' },
   { href: '/intel/', label: 'Threat Intel Drop' },
   { href: '/hunting/', label: 'Threat Hunting Drop' },
   { href: '/weekly/', label: 'Threat Landscape' },
   { href: '/research/', label: 'Threat Actor Research' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/about/', label: 'About' },
 ];
 
 // Second row of links under the menu.

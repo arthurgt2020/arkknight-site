@@ -10,9 +10,9 @@ const fullTitle = title ? `${title} · ${SITE.brand}` : `${SITE.title} · ${SITE
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
-// Blog joins the menu once it has a first post.
+// Blog joins the menu, just before About, once it has a first post.
 const posts = import.meta.glob('../content/posts/**/*.{md,mdx}');
-const nav = Object.keys(posts).length ? [...NAV, { href: '/blog/', label: 'Blog' }] : NAV;
+const nav = Object.keys(posts).length ? [...NAV.slice(0, -1), { href: '/blog/', label: 'Blog' }, ...NAV.slice(-1)] : NAV;
 ---
 <!doctype html>
 <html lang="en">
