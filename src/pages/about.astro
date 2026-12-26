@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { fmtMonth, fmt } from '../utils';
+import { fmtMonth } from '../utils';
 
 const experience = (await getCollection('experience')).sort(
   (a, b) => b.data.order - a.data.order || +b.data.start - +a.data.start,
@@ -16,24 +16,29 @@ const skills = {
 };
 ---
 <Base title="About" description="Experience, skills and certifications of Arthur T.">
+  <div class="about">
   <p class="eyebrow">About</p>
   <h1>Experience</h1>
   <p class="lead">5+ years in cyber security, the last 2.5 focused on cyber threat intelligence.</p>
 
+  <div class="actions">
+    <a href="#skills">Skills ↓</a><a href="#credentials">Certifications &amp; training ↓</a><a href="/projects/">Projects →</a>
+  </div>
+
   <section class="section">
     <ul class="timeline">
-      {experience.map((e) => (
-        <li>
-          <span class="meta">{fmtMonth(e.data.start)} – {e.data.end ? fmtMonth(e.data.end) : 'Present'}{e.data.location && ` · ${e.data.location}`}</span>
-          <h3 style="margin:.2rem 0">{e.data.role} · {e.data.company}</h3>
+      {experience.map((e, n) => (
+        <li><details open={n === 0}>
+          <summary><span class="meta">{fmtMonth(e.data.start)} – {e.data.end ? fmtMonth(e.data.end) : 'Present'}{e.data.location && ` · ${e.data.location}`}</span>
+          <h3>{e.data.role} · {e.data.company}</h3></summary>
           <ul>{e.data.highlights.map((h) => <li>{h}</li>)}</ul>
-        </li>
+        </details></li>
       ))}
     </ul>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Skills</h2></div>
+  <section class="section" id="skills">
+    <h2>Skills</h2>
     <div class="grid">
       {Object.entries(skills).map(([group, items]) => (
         <div class="card">
@@ -44,8 +49,8 @@ const skills = {
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Certifications</h2></div>
+  <section class="section credentials" id="credentials">
+    <h2>Certifications &amp; training</h2>
     {certs.length ? (
       <div class="grid">
         {certs.map((c) => (
@@ -58,4 +63,5 @@ const skills = {
       </div>
     ) : <p class="empty">Certifications coming soon.</p>}
   </section>
+  </div>
 </Base>

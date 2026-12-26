@@ -23,13 +23,18 @@ export const SOCIAL_LINKS = [
 ];
 
 export const NAV = [
-  { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
-  { href: '/projects/', label: 'Projects' },
+  { href: '/redkuppi/', label: 'RedKuppi Series' },
   { href: '/intel/', label: 'Threat Intel Drop' },
   { href: '/hunting/', label: 'Threat Hunting Drop' },
-  { href: '/weekly/', label: 'CTI Threat Landscape' },
+  { href: '/weekly/', label: 'Threat Landscape' },
   { href: '/research/', label: 'Threat Actor Research' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/redkuppi/', label: 'RedKuppi' },
+  { href: '/projects/', label: 'Projects' },
+];
+
+// Second row of links under the menu.
+export const RESOURCES = [
+  { href: '/techniques/', label: 'ATT&CK explorer' },
+  { href: '/library/', label: 'Report library' },
+  { href: '/method/', label: 'Methodology' },
 ];

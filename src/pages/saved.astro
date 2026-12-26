@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Bookmarks" description="Reports you have bookmarked in this browser." noindex>
+  <p class="eyebrow">Arkknight / Research</p>
+  <h1>Bookmarks</h1>
+  <div id="tool" data-tool="saved">
+    <p class="lead">Reports you have bookmarked in this browser.</p>
+    <noscript><p>This page needs JavaScript. You can also browse the <a href="/intel/">Intel Drops</a> and <a href="/hunting/">Hunt Drops</a>.</p></noscript>
+  </div>
+</Base>
+<script>import '../scripts/tools';</script>

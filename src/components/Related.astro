@@ -1,0 +1,17 @@
+---
+import ReportActions from './ReportActions.astro';
+import { getRelated } from '../lib/catalog';
+interface Props { url: string }
+const items = await getRelated(Astro.props.url);
+---
+{items.length > 0 && (
+  <section class="related">
+    <h2>Related research</h2>
+    {items.map(({ doc, why }) => (
+      <div class="result">
+        <a href={doc.url}><span class="meta">{doc.label} · {doc.date} · Shared: {why}</span><strong>{doc.title}</strong></a>
+        <ReportActions url={doc.url} pdf={doc.pdf} title={doc.title} />
+      </div>
+    ))}
+  </section>
+)}

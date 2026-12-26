@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Tags from '../../components/Tags.astro';
 import WatchOn from '../../components/WatchOn.astro';
 import { getCollection, render } from 'astro:content';
-import { fmt, published, youtubeId } from '../../utils';
+import { fmt, published, seriesLabel, youtubeId } from '../../utils';
 
 export async function getStaticPaths() {
   const items = await getCollection('redkuppi', published);
@@ -13,7 +13,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const id = youtubeId(d.youtube);
-const label = d.seriesNo ? `${d.series} #${d.seriesNo}` : d.series;
+const label = seriesLabel(d);
 ---
 <Base title={`RedKuppi ${label}: ${d.title}`} description={d.summary}>
   <p class="eyebrow"><a href="/redkuppi/">← RedKuppi</a> · {label}</p>

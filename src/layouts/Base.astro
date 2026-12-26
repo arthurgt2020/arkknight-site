@@ -1,13 +1,18 @@
 ---
 import '../styles/global.css';
-import { SITE, NAV, SOCIAL_LINKS } from '../consts';
+import { SITE, NAV, RESOURCES, SOCIAL_LINKS } from '../consts';
+import Logo from '../components/Logo.astro';
 
-interface Props { title?: string; description?: string }
-const { title, description = SITE.description } = Astro.props;
+// bare: the home page lays out its own full-width sections.
+interface Props { title?: string; description?: string; bare?: boolean; noindex?: boolean }
+const { title, description = SITE.description, bare = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.brand}` : `${SITE.title} · ${SITE.brand}`;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+// Blog joins the menu once it has a first post.
+const posts = import.meta.glob('../content/posts/**/*.{md,mdx}');
+const nav = Object.keys(posts).length ? [...NAV, { href: '/blog/', label: 'Blog' }] : NAV;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,6 +21,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#09090b" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -24,20 +31,29 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="container">
-        <a class="brand" href="/">Ark<span>knight</span></a>
-        <nav aria-label="Main">
-          {NAV.map((n) => (
-            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
-          ))}
-        </nav>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="logo" href="/"><Logo />{SITE.brand}</a>
+      <div class="utilities">
+        <a href="/search/">Search <kbd>/</kbd></a>
+        <a class="in-bar" href="/saved/" data-saved-count>Bookmarks</a>
+        <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
       </div>
+      <nav id="nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+        <a class="in-menu" href="/saved/" data-saved-count>Bookmarks</a>
+      </nav>
     </header>
-    <main>
-      <div class="container"><slot /></div>
+    <main id="main" tabindex="-1">
+      {!bare && (
+        <div class="wrap quick"><div class="resources">
+          {RESOURCES.map((r) => <a href={r.href} aria-current={current(r.href)}>{r.label}</a>)}
+        </div></div>
+      )}
+      {bare ? <slot /> : <div class="container"><slot /></div>}
     </main>
     <footer class="site-footer">
       <div class="container">
@@ -47,5 +63,6 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         </span>
       </div>
     </footer>
+    <script>import '../scripts/site';</script>
   </body>
 </html>

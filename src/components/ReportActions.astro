@@ -1,0 +1,10 @@
+---
+// Bookmark and PDF buttons. The PDF files are made after the build by tools/pdfs.mjs,
+// which also removes a button if its file could not be made.
+interface Props { url: string; pdf?: string; title: string }
+const { url, pdf, title } = Astro.props;
+---
+<div class="actions">
+  <button type="button" class="needs-js" data-save={url} aria-pressed="false">Bookmark</button>
+  {pdf && <a class="pdf" href={pdf} download aria-label={`Download PDF: ${title}`}>PDF ↓</a>}
+</div>

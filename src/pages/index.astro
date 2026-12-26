@@ -1,77 +1,95 @@
 ---
 import Base from '../layouts/Base.astro';
+import Episode from '../components/Episode.astro';
 import Tags from '../components/Tags.astro';
-import RiskMatrix from '../components/RiskMatrix.astro';
 import { getCollection } from 'astro:content';
-import { fmt, published, byDropDesc } from '../utils';
+import { getCatalog, hasPage, CATS, REPORT_CATS } from '../lib/catalog';
+import { COUNTRIES } from '../data/countries';
+import { RESOURCES } from '../consts';
+import { fmt, published, PROJECT_STATUS } from '../utils';
 
-const byDate = (a: any, b: any) => +b.data.date - +a.data.date;
-const projects = (await getCollection('projects')).filter((p) => p.data.featured).sort(byDate).slice(0, 3);
-const intel = (await getCollection('intel', published)).sort(byDropDesc).slice(0, 3);
-const latest = (await getCollection('intel', published)).sort(byDropDesc).find((i) => i.data.risk);
-const hunts = (await getCollection('hunts', published)).sort(byDropDesc).slice(0, 3);
+const docs = await getCatalog();
+const latest = docs.filter((d) => REPORT_CATS.includes(d.cat)).slice(0, 6);
+const count = (cat: string) => String(docs.filter((d) => d.cat === cat).length).padStart(2, '0');
+const allProjects = (await getCollection('projects')).sort((a, b) => +b.data.date - +a.data.date);
+const projects = allProjects.filter((p) => p.data.featured).slice(0, 3);
+const episodes = (await getCollection('redkuppi', published)).sort((a, b) => +b.data.publishDate - +a.data.publishDate).slice(0, 2);
+
+// Newest report per country becomes a pin on the globe.
+const pins: { name: string; lon: number; lat: number; url: string; date: string }[] = [];
+for (const w of (await getCollection('weekly', published)).sort((a, b) => +b.data.date - +a.data.date)) {
+  const name = w.data.region;
+  if (pins.some((p) => p.name === name)) continue;
+  if (!COUNTRIES[name]) { console.warn(`No globe position for "${name}". Add it to src/data/countries.ts.`); continue; }
+  pins.push({ name, lon: COUNTRIES[name][0], lat: COUNTRIES[name][1], url: `/weekly/${w.id}/`, date: fmt(w.data.periodEnd) });
+}
+const stats = [
+  ['/intel/', count(CATS.intel), 'Intel drops'], ['/hunting/', count(CATS.hunting), 'Threat hunts'],
+  ['/weekly/', count(CATS.weekly), 'Country reports'], ['/projects/', String(allProjects.length).padStart(2, '0'), 'Projects'],
+];
 ---
-<Base>
-  <div class="hero">
-    <div>
-      <p class="eyebrow">Threat intelligence, threat hunting and automation</p>
-      <h1>Arthur T.</h1>
-      <p class="lead">
-        Senior Threat Intelligence Analyst based in the UAE. I track threat actors, build hunting content
-        and automate security operations, and share what I learn through write-ups and the RedKuppi Series.
-      </p>
-      <p><a class="btn" href="/about/">About me</a></p>
+<Base bare>
+  <section class="intro">
+    <div class="wrap hero">
+      <div class="copy">
+        <small>Cyber threat intelligence · UAE</small>
+        <h1>Arthur T<span>.</span></h1>
+        <h2>Senior Threat Intelligence Analyst</h2>
+        <p>I track threat actors, build threat hunts and automate security operations. Here you’ll find my research, tools and the RedKuppi video series.</p>
+        <div class="buttons"><a class="cta" href="#reports">Explore research <i>↓</i></a><a href="/about/">About me <i>→</i></a></div>
+      </div>
+      {pins.length > 0 && (
+        <div class="atlas" id="atlas" data-pins={JSON.stringify(pins)}>
+          <div class="earth"><canvas width="1080" height="900" aria-hidden="true"></canvas></div>
+          <div class="chooser">
+            <button type="button" class="needs-js" data-step="-1" aria-label="Previous country">←</button>
+            <a id="country" href={pins[0].url} aria-live="polite"><span>Country report · {pins[0].date}</span>{pins[0].name} ↗</a>
+            <button type="button" class="needs-js" data-step="1" aria-label="Next country">→</button>
+          </div>
+        </div>
+      )}
     </div>
-    {latest && (
-      <a class="hero-latest" href={`/intel/${latest.id}/`}>
-        <RiskMatrix likelihood={latest.data.risk.likelihood} impact={latest.data.risk.impact} />
-        <p class="caption"><span>Latest Intel Drop, {fmt(latest.data.date)}</span>{latest.data.title.split('| ').pop()}</p>
-      </a>
-    )}
-  </div>
+  </section>
+  <div class="wrap stats">{stats.map(([href, n, label]) => <a href={href}><b>{n}</b>{label}</a>)}</div>
+  <div class="wrap quick"><div class="resources">{RESOURCES.map((r) => <a href={r.href}>{r.label}</a>)}</div></div>
 
-  <section class="section">
-    <div class="section-head"><h2>Featured projects</h2><a href="/projects/">All projects →</a></div>
+  <section class="wrap" id="reports">
+    <div class="bar">
+      <h2>Latest research</h2>
+      <label class="search needs-js">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M13 13L19 19" /></svg>
+        <input type="search" id="report-search" aria-label="Search reports" placeholder="Search reports" autocomplete="off" />
+      </label>
+    </div>
+    <div class="filters needs-js" id="report-filters">
+      {['All', ...REPORT_CATS].map((c, n) => <button type="button" data-cat={n ? c : ''} aria-pressed={n ? 'false' : 'true'}>{c}</button>)}
+    </div>
+    <div id="report-list" aria-live="polite">
+      {latest.map((d) => <a class="row" href={d.url}><time>{d.date}</time><span class="tag">{d.cat}</span><strong>{d.title}</strong><i aria-hidden="true">↗</i></a>)}
+    </div>
+    <div class="more-links"><a href="/intel/">Intel archive ↗</a><a href="/hunting/">All hunts ↗</a><a href="/weekly/">Country reports ↗</a><a href="/research/">Threat actors ↗</a></div>
+  </section>
+
+  <section class="container shelf">
+    <small>Portfolio</small>
+    <div class="bar"><h2>Selected projects</h2><a href="/projects/">All projects →</a></div>
     <div class="grid">
-      {projects.map((p) => (
-        <a class="card" href={`/projects/${p.id}/`}>
-          <h3>{p.data.title}</h3>
-          <p>{p.data.summary}</p>
-          <Tags tags={p.data.stack} link={false} />
-        </a>
-      ))}
+      {projects.map((p) => {
+        const Tag = hasPage(p) ? 'a' : 'div';
+        return (
+          <Tag class="card" href={hasPage(p) ? `/projects/${p.id}/` : undefined}>
+            <span class="meta">{PROJECT_STATUS[p.data.status]}</span><h3>{p.data.title}</h3><p>{p.data.summary}</p>
+            <Tags tags={p.data.stack} link={false} />
+          </Tag>
+        );
+      })}
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Latest intelligence</h2><a href="/intel/">Intel →</a></div>
-    {intel.length ? (
-      <div class="grid">
-        {intel.map((i) => (
-          <a class="card" href={`/intel/${i.id}/`}>
-            <span class="meta">{i.data.type} · {fmt(i.data.date)}</span>
-            <h3>{i.data.title}</h3>
-            <p>{i.data.summary}</p>
-            <Tags attack={i.data.attack} link={false} />
-          </a>
-        ))}
-      </div>
-    ) : <p class="empty">First intelligence write-ups coming soon.</p>}
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>Latest hunts</h2><a href="/hunting/">Hunting →</a></div>
-    {hunts.length ? (
-      <div class="grid">
-        {hunts.map((h) => (
-          <a class="card" href={`/hunting/${h.id}/`}>
-            <span class="meta">{h.data.status} · {fmt(h.data.date)}</span>
-            <h3>{h.data.title}</h3>
-            <p>{h.data.hypothesis}</p>
-            <Tags attack={h.data.attack} tags={h.data.languages} link={false} />
-          </a>
-        ))}
-      </div>
-    ) : <p class="empty">First hunting queries coming soon.</p>}
+  <section class="container shelf">
+    <small>Watch</small>
+    <div class="bar"><h2>RedKuppi Series</h2><a href="/redkuppi/">All episodes →</a></div>
+    {episodes.map((entry) => <Episode entry={entry} />)}
   </section>
 </Base>
+<script>import '../scripts/home';</script>

@@ -1,0 +1,25 @@
+---
+import WatchOn from './WatchOn.astro';
+import { fmt, youtubeId, seriesLabel } from '../utils';
+interface Props { entry: any }
+const { entry } = Astro.props;
+const d = entry.data;
+const id = youtubeId(d.youtube);
+const page = `/redkuppi/${entry.id}/`;
+---
+<article class="episode">
+  <a class="episode-thumb" href={page} aria-label={`Watch ${d.title}`}>
+    {id
+      ? <img src={`https://i.ytimg.com/vi/${id}/oardefault.jpg`} alt="" loading="lazy" width="1080" height="1920"
+          onload={`if(this.naturalWidth<200){this.onload=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}`} />
+      : <span>RedKuppi</span>}
+    <span class="play" aria-hidden="true"></span>
+  </a>
+  <div>
+    <p class="meta">{seriesLabel(d)} · {fmt(d.publishDate)}</p>
+    <h3><a href={page}>{d.title}</a></h3>
+    <p>{d.summary}</p>
+    <WatchOn youtube={d.youtube} instagram={d.instagram} tiktok={d.tiktok} title={d.title} />
+    <a class="more" href={page}>Watch and read the full post →</a>
+  </div>
+</article>

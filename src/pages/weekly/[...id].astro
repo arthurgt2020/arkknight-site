@@ -1,27 +1,28 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Report from '../../components/Report.astro';
 import { getCollection, render } from 'astro:content';
-import { fmt, published } from '../../utils';
+import { fmt, published, weeklyTitle } from '../../utils';
 
 export async function getStaticPaths() {
   const items = await getCollection('weekly', published);
   return items.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
-const { entry } = Astro.props as any;
+const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 ---
-<Base title={d.title} description={d.summary}>
-  <article class="prose">
-    <p class="eyebrow"><a href="/weekly/">← CTI weekly</a></p>
-    <h1>{d.title}</h1>
-    <p class="meta">{d.region} · TLP:{d.tlp} · {fmt(d.periodStart)} – {fmt(d.periodEnd)}{d.threatLevel && ` · Threat level ${d.threatLevel}`}{d.pages && ` · ${d.pages} pages`}</p>
-    <p class="lead">{d.summary}</p>
-    <Content />
+<Report
+  id={entry.id} url={`/weekly/${entry.id}/`} section={{ href: '/weekly/', label: 'Threat Landscape' }} title={d.title}
+  heading={weeklyTitle(d.title)} description={d.summary}
+  meta={[`${fmt(d.periodStart)} – ${fmt(d.periodEnd)}`, `TLP:${d.tlp}`, d.threatLevel && `Threat level ${d.threatLevel}`, !!d.pages && `Full report ${d.pages} pages`]}
+>
+  <p class="lead">{d.summary}</p>
+  <Content />
+  {(d.pdf || d.linkedinUrl) && (
     <p>
-      {d.pdf && <a href={d.pdf}>Download the PDF →</a>}
+      {d.pdf && <a href={d.pdf}>Download the full report →</a>}
       {d.pdf && d.linkedinUrl && ' · '}
       {d.linkedinUrl && <a href={d.linkedinUrl} target="_blank" rel="noopener">View on LinkedIn →</a>}
     </p>
-  </article>
-</Base>
+  )}
+</Report>

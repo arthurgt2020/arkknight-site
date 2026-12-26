@@ -1,13 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import WatchOn from '../../components/WatchOn.astro';
+import Episode from '../../components/Episode.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../../consts';
-import { fmt, published, youtubeId } from '../../utils';
+import { published } from '../../utils';
 const episodes = (await getCollection('redkuppi', published)).sort(
   (a, b) => +b.data.publishDate - +a.data.publishDate || b.data.episode - a.data.episode,
 );
-const label = (d: any) => (d.seriesNo ? `${d.series} #${d.seriesNo}` : d.series);
 ---
 <Base title="RedKuppi Series" description="RedKuppi: cybersecurity videos and published articles, with links to YouTube, Instagram and TikTok.">
   <p class="eyebrow">Content series</p>
@@ -20,28 +19,7 @@ const label = (d: any) => (d.seriesNo ? `${d.series} #${d.seriesNo}` : d.series)
   <section class="section">
     {episodes.length ? (
       <div class="episode-list">
-        {episodes.map((e) => {
-          const d = e.data;
-          const id = youtubeId(d.youtube);
-          const page = `/redkuppi/${e.id}/`;
-          return (
-            <article class="episode">
-              <a class="episode-thumb" href={d.youtube ?? page} target={d.youtube ? '_blank' : undefined} rel={d.youtube ? 'noopener' : undefined} aria-label={`Play ${d.title}`}>
-                {id
-                  ? <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
-                  : <span class="thumb-blank">RedKuppi</span>}
-                <span class="play" aria-hidden="true"></span>
-              </a>
-              <div class="episode-body">
-                <p class="meta"><span class={`series s-${d.series.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{label(d)}</span> · {fmt(d.publishDate)}</p>
-                <h3><a href={page}>{d.title}</a></h3>
-                <p>{d.summary}</p>
-                <WatchOn youtube={d.youtube} instagram={d.instagram} tiktok={d.tiktok} title={d.title} />
-                <a class="more" href={page}>Read the full post →</a>
-              </div>
-            </article>
-          );
-        })}
+        {episodes.map((entry) => <Episode entry={entry} />)}
       </div>
     ) : <p class="empty">Episodes coming soon.</p>}
   </section>

@@ -1,0 +1,32 @@
+---
+// Shared layout of an intel drop, hunt, country report or actor research page.
+import Base from '../layouts/Base.astro';
+import RiskMatrix from './RiskMatrix.astro';
+import Tags from './Tags.astro';
+import ReportActions from './ReportActions.astro';
+import Related from './Related.astro';
+
+interface Props {
+  title: string; heading: string; description: string; section: { href: string; label: string }; url: string; id: string;
+  meta: (string | false | undefined)[]; attack?: string[]; tags?: string[]; risk?: { likelihood: number; impact: number };
+}
+const { title, heading, description, section, url, id, meta, attack = [], tags = [], risk } = Astro.props;
+---
+<Base title={title} description={description}>
+  <div id="meter" aria-hidden="true"></div>
+  <article class="prose" data-report>
+    <p class="eyebrow"><a href={section.href}>← {section.label}</a></p>
+    <div class={risk ? 'with-matrix' : undefined}>
+      <div>
+        <h1>{heading}</h1>
+        <p class="meta">{meta.filter(Boolean).join(' · ')}</p>
+        <Tags attack={attack} tags={tags} />
+        <div class="record"><ReportActions url={url} pdf={`/pdf/${id}.pdf`} title={heading} /></div>
+      </div>
+      {risk && <RiskMatrix likelihood={risk.likelihood} impact={risk.impact} />}
+    </div>
+    <slot />
+    <Related url={url} />
+    <div class="more-links"><a href={section.href}>← Back to {section.label}</a><a href="/">Home ↑</a></div>
+  </article>
+</Base>
