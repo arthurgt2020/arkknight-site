@@ -8,3 +8,7 @@ export const published = <T extends { data: { draft?: boolean } }>(e: T) =>
 // Newest first: by drop number when both have one, otherwise by date.
 export const byDropDesc = (a: any, b: any) =>
   (b.data.drop ?? 0) - (a.data.drop ?? 0) || +b.data.date - +a.data.date;
+
+// YouTube video id from a Shorts, watch or youtu.be link (RedKuppi thumbnails and embeds).
+export const youtubeId = (url?: string) =>
+  url?.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([\w-]{11})/)?.[1];

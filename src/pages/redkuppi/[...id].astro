@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Tags from '../../components/Tags.astro';
+import WatchOn from '../../components/WatchOn.astro';
 import { getCollection, render } from 'astro:content';
-import { fmt, published } from '../../utils';
+import { fmt, published, youtubeId } from '../../utils';
 
 export async function getStaticPaths() {
   const items = await getCollection('redkuppi', published);
@@ -11,22 +12,28 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+const id = youtubeId(d.youtube);
+const label = d.seriesNo ? `${d.series} #${d.seriesNo}` : d.series;
 ---
-<Base title={`RedKuppi #${d.episode}: ${d.title}`} description={d.summary}>
-  <article class="prose">
-    <p class="eyebrow"><a href="/redkuppi/">← RedKuppi</a></p>
-    <h1>#{d.episode} · {d.title}</h1>
-    <p class="meta">{fmt(d.publishDate)}</p>
-    {d.youtubeId && (
-      <div class="video">
-        <iframe src={`https://www.youtube-nocookie.com/embed/${d.youtubeId}`} title={d.title} loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-    )}
-    <Content />
-    {d.links.length > 0 && (
-      <p>Watch on: {d.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url} target="_blank" rel="noopener">{l.platform}</a></>)}</p>
-    )}
-    <Tags tags={d.tags} />
-  </article>
+<Base title={`RedKuppi ${label}: ${d.title}`} description={d.summary}>
+  <p class="eyebrow"><a href="/redkuppi/">← RedKuppi</a> · {label}</p>
+  <div class="episode-detail">
+    <div class="episode-media">
+      {id && (
+        <div class="video">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={d.title} loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      )}
+      <p class="watch-label">Watch on</p>
+      <WatchOn youtube={d.youtube} instagram={d.instagram} tiktok={d.tiktok} title={d.title} />
+    </div>
+    <article class="prose">
+      <h1>{d.title}</h1>
+      <p class="meta">{fmt(d.publishDate)}</p>
+      <p class="lead">{d.summary}</p>
+      <Content />
+      <Tags tags={d.tags} />
+    </article>
+  </div>
 </Base>

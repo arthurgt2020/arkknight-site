@@ -1,25 +1,42 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Tags from '../../components/Tags.astro';
+import WatchOn from '../../components/WatchOn.astro';
 import { getCollection } from 'astro:content';
-import { fmt, published } from '../../utils';
-const episodes = (await getCollection('redkuppi', published)).sort((a, b) => b.data.episode - a.data.episode);
+import { fmt, published, youtubeId } from '../../utils';
+const episodes = (await getCollection('redkuppi', published)).sort(
+  (a, b) => +b.data.publishDate - +a.data.publishDate || b.data.episode - a.data.episode,
+);
+const label = (d: any) => (d.seriesNo ? `${d.series} #${d.seriesNo}` : d.series);
 ---
-<Base title="RedKuppi Series" description="RedKuppi: short cyber security and threat intelligence reels.">
+<Base title="RedKuppi Series" description="RedKuppi: short cyber security and threat intelligence reels on YouTube, Instagram and TikTok.">
   <p class="eyebrow">Content series</p>
   <h1>RedKuppi Series</h1>
-  <p class="lead">Short, vertical reels on cyber threats, threat intelligence and security awareness, on LinkedIn, YouTube, TikTok, X and Instagram.</p>
+  <p class="lead">Short, vertical reels on cyber threats, threat intelligence and security awareness. Pick a video and watch it on YouTube, Instagram or TikTok.</p>
   <section class="section">
     {episodes.length ? (
-      <div class="grid">
-        {episodes.map((e) => (
-          <a class="card" href={`/redkuppi/${e.id}/`}>
-            <span class="meta">Episode {e.data.episode} · {fmt(e.data.publishDate)}</span>
-            <h3>{e.data.title}</h3>
-            <p>{e.data.summary}</p>
-            <Tags tags={e.data.tags} link={false} />
-          </a>
-        ))}
+      <div class="episode-list">
+        {episodes.map((e) => {
+          const d = e.data;
+          const id = youtubeId(d.youtube);
+          const page = `/redkuppi/${e.id}/`;
+          return (
+            <article class="episode">
+              <a class="episode-thumb" href={d.youtube ?? page} target={d.youtube ? '_blank' : undefined} rel={d.youtube ? 'noopener' : undefined} aria-label={`Play ${d.title}`}>
+                {id
+                  ? <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+                  : <span class="thumb-blank">RedKuppi</span>}
+                <span class="play" aria-hidden="true"></span>
+              </a>
+              <div class="episode-body">
+                <p class="meta"><span class={`series s-${d.series.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{label(d)}</span> · {fmt(d.publishDate)}</p>
+                <h3><a href={page}>{d.title}</a></h3>
+                <p>{d.summary}</p>
+                <WatchOn youtube={d.youtube} instagram={d.instagram} tiktok={d.tiktok} title={d.title} />
+                <a class="more" href={page}>Read the full post →</a>
+              </div>
+            </article>
+          );
+        })}
       </div>
     ) : <p class="empty">Episodes coming soon.</p>}
   </section>

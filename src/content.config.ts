@@ -129,15 +129,20 @@ const research = defineCollection({
 
 const platform = z.enum(['linkedin', 'x', 'tiktok', 'instagram', 'youtube']);
 
+// RedKuppi episodes. One file per video; the three link fields fill the
+// YouTube / Instagram / TikTok buttons on /redkuppi. Leave a link out until it is live.
 const redkuppi = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/redkuppi' }),
   schema: z.object({
     episode: z.number(),
+    series: z.enum(['Intro', 'APT Files', 'AI News', 'Threat Intel', 'Awareness', 'Detect & Hunt']),
+    seriesNo: z.number().optional(),
     title: z.string(),
     summary: z.string(),
     publishDate: z.coerce.date(),
-    youtubeId: z.string().optional(),
-    links: z.array(z.object({ platform, url: z.string().url() })).default([]),
+    youtube: z.string().url().optional(),
+    instagram: z.string().url().optional(),
+    tiktok: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

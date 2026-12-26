@@ -181,3 +181,54 @@ blockquote { margin: 1rem 0; padding: .6rem 1rem; border-left: 3px solid var(--a
   .hero, .with-matrix { grid-template-columns: 1fr; gap: 1.5rem; }
   .hero-latest { justify-self: start; }
 }
+
+/* ---------- RedKuppi: episode posts with YouTube / Instagram / TikTok buttons ---------- */
+.episode-list { display: grid; gap: 1.1rem; }
+.episode { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.3rem; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: var(--r); padding: 1rem; transition: border-color .2s, box-shadow .2s; }
+.episode:hover { border-color: var(--red); box-shadow: 0 0 24px rgba(229, 35, 31, .25); }
+.episode-thumb { position: relative; display: block; aspect-ratio: 9 / 16; max-height: 300px; overflow: hidden; border-radius: var(--r-sm); background: #000; }
+.episode-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.episode-thumb:hover img { transform: scale(1.05); }
+.thumb-blank { display: grid; place-items: center; height: 100%; font-family: var(--display); color: var(--red-hi); }
+.play { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(229, 35, 31, .9); box-shadow: 0 0 22px rgba(229, 35, 31, .6); transition: transform .2s; }
+.play::after { content: ''; position: absolute; left: 21px; top: 16px; border-style: solid; border-width: 11px 0 11px 17px; border-color: transparent transparent transparent #fff; }
+.episode-thumb:hover .play { transform: translate(-50%, -50%) scale(1.12); }
+.episode-body h3 { margin: .3rem 0 .5rem; font-size: 1.3rem; }
+.episode-body h3 a { color: #fff; }
+.episode-body h3 a:hover { color: var(--red-hi); }
+.episode-body > p { margin: 0; color: var(--ash); }
+.series { font-family: var(--display); font-weight: 600; color: var(--red-hi); text-transform: uppercase; letter-spacing: .04em; }
+.series.s-ai-news { color: #5aa9ff; }
+.series.s-threat-intel { color: #ff9a3c; }
+.series.s-awareness { color: var(--amber); }
+.series.s-detect-hunt { color: #6fd08c; }
+.series.s-intro { color: var(--bone); }
+.more { display: inline-block; margin-top: .8rem; font-family: var(--display); font-weight: 500; font-size: .92rem; }
+
+/* three equal columns: YouTube | Instagram | TikTok */
+.watch-on { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: 1rem; max-width: 520px; }
+.watch { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .55rem .6rem; border: 1px solid var(--line-hi); border-radius: var(--r-sm); font-family: var(--display); font-weight: 600; font-size: .92rem; color: var(--bone); background: rgba(255, 255, 255, .02); transition: background .15s, border-color .15s, color .15s; }
+.watch svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
+.watch small { display: block; font-family: var(--mono); font-weight: 400; font-size: .65rem; color: var(--ash); line-height: 1; }
+.watch.youtube:hover { background: #ff0033; border-color: #ff0033; color: #fff; }
+.watch.instagram:hover { background: linear-gradient(45deg, #f9a825, #e1306c 50%, #833ab4); border-color: #e1306c; color: #fff; }
+.watch.tiktok:hover { background: #111; border-color: #25f4ee; color: #fff; box-shadow: -2px 0 #25f4ee, 2px 0 #fe2c55; }
+.watch.soon { opacity: .45; cursor: default; }
+.watch.soon span { text-align: left; }
+
+/* episode page: video on the left, post on the right */
+.episode-detail { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.episode-media { position: sticky; top: 90px; }
+.episode-media .video { max-width: 340px; }
+.episode-media .watch-on { grid-template-columns: 1fr; max-width: 340px; }
+.watch-label { margin: 1.1rem 0 -.4rem; font-family: var(--display); font-weight: 600; color: var(--ash); }
+
+@media (max-width: 720px) {
+  .episode { grid-template-columns: 1fr; }
+  .episode-thumb { max-height: 420px; max-width: 240px; }
+  .episode-detail { grid-template-columns: 1fr; }
+  .episode-media { position: static; }
+  .watch-on { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+  .watch { font-size: .8rem; gap: .3rem; padding: .55rem .25rem; }
+  .watch svg { width: 15px; height: 15px; }
+}
