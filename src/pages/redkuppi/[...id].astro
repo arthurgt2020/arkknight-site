@@ -19,11 +19,13 @@ const label = seriesLabel(d);
   <p class="eyebrow"><a href="/redkuppi/">← RedKuppi</a> · {label}</p>
   <div class="episode-detail">
     <div class="episode-media">
-      {id && (
+      {id ? (
         <div class="video">
           <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={d.title} loading="lazy"
             allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
+      ) : (
+        <div class="video video-soon"><span class="coming-soon">Coming soon<small>on YouTube</small></span></div>
       )}
       <p class="watch-label">Watch on</p>
       <WatchOn youtube={d.youtube} instagram={d.instagram} tiktok={d.tiktok} title={d.title} />

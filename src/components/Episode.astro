@@ -8,12 +8,12 @@ const id = youtubeId(d.youtube);
 const page = `/redkuppi/${entry.id}/`;
 ---
 <article class="episode">
-  <a class="episode-thumb" href={page} aria-label={`Watch ${d.title}`}>
+  <a class="episode-thumb" href={page} aria-label={id ? `Watch ${d.title}` : `${d.title}: coming soon on YouTube`}>
     {id
       ? <img src={`https://i.ytimg.com/vi/${id}/oardefault.jpg`} alt="" loading="lazy" width="1080" height="1920"
           onload={`if(this.naturalWidth<200){this.onload=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}`} />
-      : <span>RedKuppi</span>}
-    <span class="play" aria-hidden="true"></span>
+      : <span class="coming-soon">Coming soon<small>on YouTube</small></span>}
+    {id && <span class="play" aria-hidden="true"></span>}
   </a>
   <div>
     <p class="meta">{seriesLabel(d)} · {fmt(d.publishDate)}</p>
