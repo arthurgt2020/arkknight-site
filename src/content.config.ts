@@ -145,7 +145,7 @@ const redkuppi = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/redkuppi' }),
   schema: z.object({
     episode: z.number(),
-    series: z.enum(['Intro', 'APT Files', 'AI News', 'Threat Intel', 'Awareness', 'Detect & Hunt']),
+    series: z.enum(['Intro', 'APT Files', 'AI News', 'Threat Intel', 'Awareness', 'Detect & Hunt', 'Special']),
     seriesNo: z.number().optional(),
     title: z.string(),
     summary: z.string(),
